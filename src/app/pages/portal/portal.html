@@ -1,0 +1,260 @@
+<div class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-section">
+  <!-- Calm Editorial Intro -->
+  <section
+    class="bg-light-surface-container-low rounded-xl p-gutter-lg sm:p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-lg"
+  >
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="font-body text-label-sm text-light-primary">
+          {{ store.sitePages().portalKicker }}
+        </span>
+        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          {{ store.sitePages().portalHeadline }}
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          {{ store.sitePages().portalDescription }}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <a
+          routerLink="/checklist"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap"
+        >
+          <mat-icon class="text-title-md" aria-hidden="true">checklist</mat-icon>
+          <span>{{ store.sitePages().portalPrimaryCta }}</span>
+        </a>
+        <a
+          routerLink="/costs"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"
+        >
+          <mat-icon class="text-title-md" aria-hidden="true">currency_rupee</mat-icon>
+          <span>{{ store.sitePages().portalSecondaryCta }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Journey Stage Filter -->
+    <div
+      class="flex flex-wrap items-center gap-gutter-xs pt-gutter-md border-t border-light-outline-variant/70"
+      role="group"
+      aria-label="Filter patient portal by journey stage"
+    >
+      <button
+        type="button"
+        (click)="setStageFilter('all')"
+        [attr.aria-pressed]="activeStage() === 'all'"
+        class="px-3.5 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap"
+        [class.bg-light-primary]="activeStage() === 'all'"
+        [class.text-light-on-primary]="activeStage() === 'all'"
+        [class.bg-light-surface-container-lowest]="activeStage() !== 'all'"
+        [class.text-light-on-surface]="activeStage() !== 'all'"
+        [class.border]="activeStage() !== 'all'"
+        [class.border-light-outline-variant]="activeStage() !== 'all'"
+      >
+        All stages
+      </button>
+      @for (stage of stages; track stage) {
+        <button
+          type="button"
+          (click)="setStageFilter(stage)"
+          [attr.aria-pressed]="activeStage() === stage"
+          class="px-3.5 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap"
+          [class.bg-light-primary]="activeStage() === stage"
+          [class.text-light-on-primary]="activeStage() === stage"
+          [class.bg-light-surface-container-lowest]="activeStage() !== stage"
+          [class.text-light-on-surface]="activeStage() !== stage"
+          [class.border]="activeStage() !== stage"
+          [class.border-light-outline-variant]="activeStage() !== stage"
+        >
+          {{ stage }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Stage 1: Diagnosis & First Steps -->
+  @if (showDiagnosis()) {
+    <section id="diagnosis" class="flex flex-col gap-gutter-md scroll-mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">
+            {{ store.sitePages().diagnosisHeading }}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            {{ store.sitePages().diagnosisDescription }}
+          </p>
+        </div>
+        <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+          {{ diagnosisEntries().length }} published
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        @for (item of diagnosisEntries(); track item.id) {
+          <article
+            class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary">
+                {{ item.category }}
+              </span>
+              @if (item.meta) {
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                  {{ item.meta }}
+                </span>
+              }
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface">
+              {{ item.title }}
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              {{ item.body }}
+            </p>
+          </article>
+        } @empty {
+          <div
+            class="md:col-span-2 bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md"
+          >
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              No published guides in this stage yet. Drafts remain hidden until published.
+            </p>
+            <a
+              routerLink="/cms"
+              class="font-body text-label-lg text-light-primary hover:underline whitespace-nowrap"
+            >
+              Open Content Manager
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Stage 2: Choosing an IVF Centre -->
+  @if (showClinic()) {
+    <section id="clinics" class="flex flex-col gap-gutter-md scroll-mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">
+            {{ store.sitePages().clinicsHeading }}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            {{ store.sitePages().clinicsDescription }}
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a
+            routerLink="/checklist"
+            class="font-body text-label-lg text-light-primary hover:underline whitespace-nowrap"
+          >
+            Full checklist
+          </a>
+          <a
+            routerLink="/costs"
+            class="font-body text-label-lg text-light-primary hover:underline whitespace-nowrap"
+          >
+            INR calculator
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        @for (item of clinicEntries(); track item.id) {
+          <article
+            class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary">
+                {{ item.category }}
+              </span>
+              @if (item.meta) {
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                  {{ item.meta }}
+                </span>
+              }
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface">
+              {{ item.title }}
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              {{ item.body }}
+            </p>
+          </article>
+        } @empty {
+          <div
+            class="md:col-span-2 bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md"
+          >
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              No published clinic guidance yet. Publish entries from the Content Manager to display them here.
+            </p>
+            <a
+              routerLink="/cms"
+              class="font-body text-label-lg text-light-primary hover:underline whitespace-nowrap"
+            >
+              Open Content Manager
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Stage 3: Emotional Care -->
+  @if (showEmotional()) {
+    <section id="emotions" class="flex flex-col gap-gutter-md scroll-mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">
+            {{ store.sitePages().emotionsHeading }}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            {{ store.sitePages().emotionsDescription }}
+          </p>
+        </div>
+        <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+          {{ emotionalEntries().length }} published
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        @for (item of emotionalEntries(); track item.id) {
+          <article
+            class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-secondary">
+                {{ item.category }}
+              </span>
+              @if (item.meta) {
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">
+                  {{ item.meta }}
+                </span>
+              }
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface">
+              {{ item.title }}
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              {{ item.body }}
+            </p>
+          </article>
+        } @empty {
+          <div
+            class="md:col-span-2 bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex items-center justify-between gap-gutter-md"
+          >
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              No published emotional care guides yet.
+            </p>
+            <a
+              routerLink="/cms"
+              class="font-body text-label-lg text-light-primary hover:underline whitespace-nowrap"
+            >
+              Open Content Manager
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

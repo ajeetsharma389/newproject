@@ -1,0 +1,116 @@
+<div class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+  <!-- Intro -->
+  <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs max-w-2xl">
+      <span class="font-body text-label-sm text-light-primary">
+        {{ store.sitePages().costsKicker }}
+      </span>
+      <h1 class="font-headline text-headline-lg text-light-on-surface">
+        {{ store.sitePages().costsHeading }}
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        {{ store.sitePages().costsDescription }}
+      </p>
+    </div>
+
+    <a
+      routerLink="/cms"
+      class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 self-start sm:self-auto"
+    >
+      <mat-icon class="text-title-md" aria-hidden="true">edit_note</mat-icon>
+      <span>Update INR notes in CMS</span>
+    </a>
+  </section>
+
+  <!-- Main Estimator Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Left: Selectable Cost Components -->
+    <section aria-label="Treatment components" class="lg:col-span-7 flex flex-col gap-gutter-sm">
+      @for (item of estimateItems(); track item.id) {
+        <label
+          class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border transition-colors duration-state-change flex items-start gap-gutter-md"
+          [class.cursor-pointer]="!item.required"
+          [class.border-light-primary]="isSelected(item)"
+          [class.border-light-outline-variant]="!isSelected(item)"
+        >
+          <input
+            type="checkbox"
+            [checked]="isSelected(item)"
+            [disabled]="item.required"
+            (change)="toggleItem(item)"
+            class="mt-1 w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary accent-[#804308] shrink-0 disabled:opacity-70"
+          />
+          <span class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+            <span class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface">
+                {{ item.label }}
+              </span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">
+                {{ formatInr(item.minInr) }} – {{ formatInr(item.maxInr) }}
+              </span>
+            </span>
+            <span class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              {{ item.detail }}
+            </span>
+            @if (item.required) {
+              <span class="font-body text-label-sm text-light-on-surface-variant">
+                Included as core cycle baseline
+              </span>
+            }
+          </span>
+        </label>
+      }
+    </section>
+
+    <!-- Right: Estimated Summary & Published CMS Cost Cards -->
+    <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+      <div
+        class="bg-light-surface-container-low rounded-xl p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">
+            Estimated total cycle range
+          </span>
+          <p class="font-mono text-headline-md text-light-primary tabular-nums">
+            {{ formattedRange() }}
+          </p>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant/70 flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            {{ store.sitePages().costsNote }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface">
+          Published INR cost guides
+        </h2>
+        @for (cost of publishedCosts(); track cost.id) {
+          <article
+            class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface">
+                {{ cost.title }}
+              </h3>
+              @if (cost.meta) {
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                  {{ cost.meta }}
+                </span>
+              }
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              {{ cost.body }}
+            </p>
+          </article>
+        } @empty {
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            No published INR cost entries yet. Add one in the Content Manager.
+          </p>
+        }
+      </div>
+    </aside>
+  </div>
+</div>

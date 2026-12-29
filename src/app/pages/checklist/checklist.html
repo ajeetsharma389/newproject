@@ -1,0 +1,157 @@
+<div class="max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+  <!-- Header & Progress -->
+  <section
+    class="bg-light-surface-container-low rounded-xl p-gutter-lg sm:p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-md"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <span class="font-body text-label-sm text-light-primary">
+          {{ store.sitePages().checklistKicker }}
+        </span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">
+          {{ store.sitePages().checklistHeading }}
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {{ store.sitePages().checklistDescription }}
+        </p>
+      </div>
+
+      <a
+        routerLink="/cms"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 self-start sm:self-auto"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">edit_note</mat-icon>
+        <span>Edit checklist in CMS</span>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant/70">
+      <div class="flex items-center justify-between text-label-sm font-body text-light-on-surface-variant">
+        <span class="tabular-nums">
+          {{ completedCount() }} of {{ checklistItems().length }} completed
+        </span>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums">
+          {{ progressPercent() }}%
+        </span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+        <div
+          class="h-full rounded-full bg-light-primary transition-all duration-surface-enter"
+          [style.width.%]="progressPercent()"
+        ></div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter checklist items">
+        <button
+          type="button"
+          (click)="setFilter('all')"
+          [attr.aria-pressed]="filter() === 'all'"
+          class="px-3 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap"
+          [class.bg-light-primary]="filter() === 'all'"
+          [class.text-light-on-primary]="filter() === 'all'"
+          [class.bg-light-surface-container-lowest]="filter() !== 'all'"
+          [class.text-light-on-surface]="filter() !== 'all'"
+          [class.border]="filter() !== 'all'"
+          [class.border-light-outline-variant]="filter() !== 'all'"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          (click)="setFilter('remaining')"
+          [attr.aria-pressed]="filter() === 'remaining'"
+          class="px-3 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap"
+          [class.bg-light-primary]="filter() === 'remaining'"
+          [class.text-light-on-primary]="filter() === 'remaining'"
+          [class.bg-light-surface-container-lowest]="filter() !== 'remaining'"
+          [class.text-light-on-surface]="filter() !== 'remaining'"
+          [class.border]="filter() !== 'remaining'"
+          [class.border-light-outline-variant]="filter() !== 'remaining'"
+        >
+          Remaining
+        </button>
+        <button
+          type="button"
+          (click)="setFilter('completed')"
+          [attr.aria-pressed]="filter() === 'completed'"
+          class="px-3 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap"
+          [class.bg-light-primary]="filter() === 'completed'"
+          [class.text-light-on-primary]="filter() === 'completed'"
+          [class.bg-light-surface-container-lowest]="filter() !== 'completed'"
+          [class.text-light-on-surface]="filter() !== 'completed'"
+          [class.border]="filter() !== 'completed'"
+          [class.border-light-outline-variant]="filter() !== 'completed'"
+        >
+          Completed
+        </button>
+      </div>
+
+      @if (completedCount() > 0) {
+        <button
+          type="button"
+          (click)="resetAll()"
+          class="font-body text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Reset progress
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Checklist Items -->
+  <section aria-label="Verification items" class="flex flex-col gap-gutter-sm">
+    @for (item of filteredItems(); track item.id) {
+      <label
+        class="cursor-pointer bg-light-surface-container-lowest rounded-lg p-gutter-lg border transition-colors duration-state-change flex items-start gap-gutter-md"
+        [class.border-light-primary]="isCompleted(item.id)"
+        [class.border-light-outline-variant]="!isCompleted(item.id)"
+      >
+        <input
+          type="checkbox"
+          [checked]="isCompleted(item.id)"
+          (change)="toggleItem(item.id)"
+          class="mt-1 w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary accent-[#804308] shrink-0"
+        />
+        <span class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+          <span class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span
+              class="font-title text-title-lg text-light-on-surface"
+              [class.line-through]="isCompleted(item.id)"
+              [class.text-light-on-surface-variant]="isCompleted(item.id)"
+            >
+              {{ item.title }}
+            </span>
+            @if (item.meta) {
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                {{ item.meta }}
+              </span>
+            }
+          </span>
+          <span class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            {{ item.body }}
+          </span>
+        </span>
+      </label>
+    } @empty {
+      <div
+        class="bg-light-surface-container-low rounded-lg p-gutter-xl border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm"
+      >
+        <mat-icon
+          class="text-headline-md text-light-on-surface-variant"
+          aria-hidden="true"
+        >task_alt</mat-icon>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          No checklist items match this filter yet.
+        </p>
+        <a
+          routerLink="/cms"
+          class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+        >
+          Add a checklist item in CMS
+        </a>
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,783 @@
+<!-- Status Toast -->
+@if (store.toast(); as toast) {
+  <div
+    role="status"
+    aria-live="polite"
+    class="border-b border-light-outline-variant transition-colors duration-state-change"
+    [class.bg-light-secondary-container]="toast.tone === 'info'"
+    [class.text-light-on-secondary-container]="toast.tone === 'info'"
+    [class.bg-light-error-container]="toast.tone === 'error'"
+    [class.text-light-on-error-container]="toast.tone === 'error'"
+  >
+    <div
+      class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md"
+    >
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <mat-icon class="text-title-md shrink-0" aria-hidden="true">{{
+          toast.tone === 'error' ? 'error_outline' : 'check_circle'
+        }}</mat-icon>
+        <p class="font-body text-body-md truncate">{{ toast.text }}</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        @if (toast.undoEntry) {
+          <button
+            type="button"
+            (click)="undoLastDelete()"
+            class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"
+          >
+            Undo
+          </button>
+        }
+        <button
+          type="button"
+          (click)="store.dismissToast()"
+          aria-label="Dismiss toast"
+          class="p-1 rounded-full hover:bg-light-surface/40 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        >
+          <mat-icon class="text-title-md" aria-hidden="true">close</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Admin Workspace Toolbar -->
+<div class="border-b border-light-outline-variant bg-light-surface-container-low">
+  <div
+    class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md"
+  >
+    <div
+      role="tablist"
+      aria-label="CMS sections"
+      class="flex items-center gap-gutter-xs overflow-x-auto"
+    >
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'library'"
+        (click)="setTab('library')"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        [class.bg-light-primary]="activeTab() === 'library'"
+        [class.text-light-on-primary]="activeTab() === 'library'"
+        [class.text-light-on-surface-variant]="activeTab() !== 'library'"
+        [class.hover:bg-light-surface-container]="activeTab() !== 'library'"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">article</mat-icon>
+        <span>Content Library</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'pages'"
+        (click)="setTab('pages')"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        [class.bg-light-primary]="activeTab() === 'pages'"
+        [class.text-light-on-primary]="activeTab() === 'pages'"
+        [class.text-light-on-surface-variant]="activeTab() !== 'pages'"
+        [class.hover:bg-light-surface-container]="activeTab() !== 'pages'"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">web</mat-icon>
+        <span>Page Contents</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'costs'"
+        (click)="setTab('costs')"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        [class.bg-light-primary]="activeTab() === 'costs'"
+        [class.text-light-on-primary]="activeTab() === 'costs'"
+        [class.text-light-on-surface-variant]="activeTab() !== 'costs'"
+        [class.hover:bg-light-surface-container]="activeTab() !== 'costs'"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">currency_rupee</mat-icon>
+        <span>INR Estimator</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-gutter-xs shrink-0">
+      <input
+        #importInput
+        type="file"
+        accept="application/json,.json"
+        class="hidden"
+        (change)="onImportFileSelected($event)"
+      />
+      <button
+        type="button"
+        (click)="triggerImport()"
+        class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">upload</mat-icon>
+        <span>Import JSON</span>
+      </button>
+      <button
+        type="button"
+        (click)="exportBackup()"
+        class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm hover:border-light-primary transition-colors duration-state-change whitespace-nowrap"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">download</mat-icon>
+        <span>Export JSON</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1: Content Library (faithful Stitch CMS layout) -->
+@if (activeTab() === 'library') {
+  <div
+    class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start"
+  >
+    <!-- Left Sidebar: Content Library & Filters (4 cols) -->
+    <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+      <div
+        class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md"
+      >
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-surface">
+              Content library
+            </h1>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+              {{ entryCountLabel() }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            (click)="startNewEntry()"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">add</mat-icon>
+            <span>New content</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative flex items-center">
+          <span
+            class="absolute left-3 text-light-on-surface-variant pointer-events-none flex items-center"
+            aria-hidden="true"
+          >
+            <mat-icon class="text-title-md">search</mat-icon>
+          </span>
+          <input
+            type="search"
+            [formControl]="searchControl"
+            placeholder="Filter guides, costs, Q&amp;A..."
+            aria-label="Filter content library"
+            class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+          />
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div
+          class="flex flex-wrap gap-gutter-xs"
+          role="group"
+          aria-label="Content category filter"
+        >
+          @for (chip of filterChips; track chip.value) {
+            <button
+              type="button"
+              (click)="setCategoryFilter(chip.value)"
+              [attr.aria-pressed]="activeCatFilter() === chip.value"
+              class="px-3 py-1.5 rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              [class.bg-light-primary]="activeCatFilter() === chip.value"
+              [class.text-light-on-primary]="activeCatFilter() === chip.value"
+              [class.bg-light-surface-container-lowest]="activeCatFilter() !== chip.value"
+              [class.text-light-on-surface]="activeCatFilter() !== chip.value"
+              [class.border]="activeCatFilter() !== chip.value"
+              [class.border-light-outline-variant]="activeCatFilter() !== chip.value"
+              [class.hover:border-light-primary]="activeCatFilter() !== chip.value"
+            >
+              {{ chip.label }}
+            </button>
+          }
+        </div>
+
+        <!-- Entries List -->
+        <div class="flex flex-col gap-gutter-xs max-h-[520px] overflow-y-auto pr-0.5">
+          @for (item of filteredEntries(); track item.id) {
+            <button
+              type="button"
+              (click)="selectEntry(item.id)"
+              class="w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border flex flex-col gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              [class.border-light-primary]="isEntrySelected(item)"
+              [class.border-light-outline-variant]="!isEntrySelected(item)"
+              [class.hover:border-light-primary]="!isEntrySelected(item)"
+              [attr.aria-current]="isEntrySelected(item) ? 'true' : null"
+            >
+              <div class="flex items-center justify-between gap-gutter-xs w-full">
+                <span class="font-body text-label-sm text-light-primary">
+                  {{ item.category }}
+                </span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">
+                  {{ item.status }}
+                </span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface leading-snug">
+                {{ item.title }}
+              </span>
+            </button>
+          } @empty {
+            <div
+              class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm"
+            >
+              <mat-icon
+                class="text-headline-md text-light-on-surface-variant"
+                aria-hidden="true"
+              >search_off</mat-icon>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                No entries match your current filter.
+              </p>
+              <button
+                type="button"
+                (click)="clearFilters()"
+                class="px-gutter-md py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-sm hover:border-light-primary transition-colors duration-state-change"
+              >
+                Reset filters
+              </button>
+            </div>
+          }
+        </div>
+
+        <div
+          class="pt-gutter-sm border-t border-light-outline-variant/70 flex items-center justify-between text-label-sm text-light-on-surface-variant font-body"
+        >
+          <span class="tabular-nums">
+            {{ store.publishedCount() }} published · {{ store.draftCount() }} draft
+          </span>
+          <button
+            type="button"
+            (click)="resetLibrary()"
+            class="text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+          >
+            Restore sample
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Editor + Live Patient Preview (8 cols) -->
+    <section aria-label="Content editor" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+      <form
+        [formGroup]="editorForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+        class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-lg"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant"
+        >
+          <div class="flex items-center gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              {{ editorHeading() }}
+            </h2>
+            <span
+              class="px-3 py-1 rounded-full font-body text-label-sm whitespace-nowrap"
+              [class.bg-light-secondary-container]="editorStatus() === 'Published'"
+              [class.text-light-on-secondary-container]="editorStatus() === 'Published'"
+              [class.bg-light-surface-variant]="editorStatus() === 'Draft'"
+              [class.text-light-on-surface-variant]="editorStatus() === 'Draft'"
+            >
+              {{ editorStatus() }}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button
+              type="button"
+              (click)="deleteCurrentEntry()"
+              [disabled]="!canDelete()"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container text-light-error border border-light-outline-variant font-body text-label-lg hover:bg-light-error-container disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">delete_outline</mat-icon>
+              <span>Delete</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="saveEntry('Draft')"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">save</mat-icon>
+              <span>Save draft</span>
+            </button>
+
+            <button
+              type="submit"
+              class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">publish</mat-icon>
+              <span>Publish changes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Title</span>
+            <input
+              #titleInput
+              type="text"
+              formControlName="title"
+              placeholder="e.g., Semen analysis, explained gently"
+              class="w-full rounded-md bg-light-surface-container-lowest border px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+              [class.border-light-error]="isFieldInvalid('title')"
+              [class.border-light-outline-variant]="!isFieldInvalid('title')"
+            />
+            @if (isFieldInvalid('title')) {
+              <span class="font-body text-label-sm text-light-error">
+                Please enter a clear title for this entry.
+              </span>
+            }
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Category</span>
+            <select
+              formControlName="category"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            >
+              @for (cat of categories; track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">
+              Patient journey stage
+            </span>
+            <select
+              formControlName="stage"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            >
+              @for (stage of stages; track stage) {
+                <option [value]="stage">{{ stage }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">
+              Optional INR range or key highlight
+            </span>
+            <input
+              type="text"
+              formControlName="meta"
+              placeholder="e.g., ₹1,30,000 – ₹2,10,000 or ART Act 2021 required"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-lg text-light-on-surface">
+                Plain-language content
+              </span>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                {{ wordCount() }} words
+              </span>
+            </span>
+            <textarea
+              rows="5"
+              formControlName="body"
+              placeholder="Write in a warm, reassuring voice without medical jargon..."
+              class="w-full rounded-md bg-light-surface-container-lowest border px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+              [class.border-light-error]="isFieldInvalid('body')"
+              [class.border-light-outline-variant]="!isFieldInvalid('body')"
+            ></textarea>
+            @if (isFieldInvalid('body')) {
+              <span class="font-body text-label-sm text-light-error">
+                Please write the plain-language explanation before saving.
+              </span>
+            }
+          </label>
+        </div>
+      </form>
+
+      <!-- Live Patient Card Preview -->
+      <div
+        class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm"
+      >
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-label-sm text-light-on-surface-variant">
+            Live patient portal preview
+          </span>
+          <span
+            class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm whitespace-nowrap"
+          >
+            {{ previewStage() }}
+          </span>
+        </div>
+
+        <article
+          class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-lg text-light-on-surface">
+              {{ previewTitle() }}
+            </h3>
+            @if (previewMeta()) {
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                {{ previewMeta() }}
+              </span>
+            }
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            {{ previewBody() }}
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+}
+
+<!-- TAB 2: Page Contents Editor (edit every page's headings, intro copy & CTAs) -->
+@if (activeTab() === 'pages') {
+  <div class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl">
+    <form
+      [formGroup]="pagesForm"
+      (ngSubmit)="savePages()"
+      class="flex flex-col gap-gutter-lg"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">
+            Edit page contents
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Update brand labels, hero copy, section headings, and page notes across the entire site.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+          <button
+            type="button"
+            (click)="resetPages()"
+            class="px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change whitespace-nowrap"
+          >
+            Restore defaults
+          </button>
+          <button
+            type="submit"
+            class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">publish</mat-icon>
+            <span>Save &amp; publish pages</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand & Header -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">
+          Brand &amp; Header
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Site brand name</span>
+            <input type="text" formControlName="brandName" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Subtitle tagline</span>
+            <input type="text" formControlName="brandTagline" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Patient Portal Page -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            Patient Portal page
+          </h2>
+          <a routerLink="/portal" class="font-body text-label-sm text-light-primary hover:underline">
+            Preview page
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Hero eyebrow label</span>
+            <input type="text" formControlName="portalKicker" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Main headline</span>
+            <input type="text" formControlName="portalHeadline" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Hero description</span>
+            <textarea rows="3" formControlName="portalDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Primary button label</span>
+            <input type="text" formControlName="portalPrimaryCta" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Secondary button label</span>
+            <input type="text" formControlName="portalSecondaryCta" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 1 heading</span>
+            <input type="text" formControlName="diagnosisHeading" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 1 description</span>
+            <input type="text" formControlName="diagnosisDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 2 heading</span>
+            <input type="text" formControlName="clinicsHeading" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 2 description</span>
+            <input type="text" formControlName="clinicsDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 3 heading</span>
+            <input type="text" formControlName="emotionsHeading" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Section 3 description</span>
+            <input type="text" formControlName="emotionsDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Clinic Checklist Page -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            Clinic Checklist page
+          </h2>
+          <a routerLink="/checklist" class="font-body text-label-sm text-light-primary hover:underline">
+            Preview page
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Eyebrow label</span>
+            <input type="text" formControlName="checklistKicker" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Page heading</span>
+            <input type="text" formControlName="checklistHeading" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Intro description</span>
+            <textarea rows="2" formControlName="checklistDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- INR Costs Page -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            INR Costs page
+          </h2>
+          <a routerLink="/costs" class="font-body text-label-sm text-light-primary hover:underline">
+            Preview page
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Eyebrow label</span>
+            <input type="text" formControlName="costsKicker" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Page heading</span>
+            <input type="text" formControlName="costsHeading" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" />
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Intro description</span>
+            <textarea rows="2" formControlName="costsDescription" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Estimator advice note</span>
+            <textarea rows="2" formControlName="costsNote" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          </label>
+        </div>
+      </section>
+    </form>
+  </div>
+}
+
+<!-- TAB 3: INR Estimator Items Manager -->
+@if (activeTab() === 'costs') {
+  <div
+    class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start"
+  >
+    <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+      <div
+        class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md"
+      >
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-surface">
+              Estimator items
+            </h1>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+              {{ store.costItems().length }} line items
+            </span>
+          </div>
+          <button
+            type="button"
+            (click)="startNewCostItem()"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">add</mat-icon>
+            <span>New item</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs max-h-[520px] overflow-y-auto pr-0.5">
+          @for (item of store.costItems(); track item.id) {
+            <button
+              type="button"
+              (click)="selectCostItem(item.id)"
+              class="w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border flex flex-col gap-gutter-xs transition-colors duration-state-change"
+              [class.border-light-primary]="isCostSelected(item)"
+              [class.border-light-outline-variant]="!isCostSelected(item)"
+              [class.hover:border-light-primary]="!isCostSelected(item)"
+            >
+              <span class="font-title text-title-md text-light-on-surface">
+                {{ item.label }}
+              </span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">
+                {{ formatInr(item.minInr) }} – {{ formatInr(item.maxInr) }}
+              </span>
+            </button>
+          }
+        </div>
+
+        <div
+          class="pt-gutter-sm border-t border-light-outline-variant/70 flex items-center justify-between text-label-sm text-light-on-surface-variant font-body"
+        >
+          <a routerLink="/costs" class="text-light-primary hover:underline">
+            Preview INR calculator
+          </a>
+          <button
+            type="button"
+            (click)="resetCostItems()"
+            class="text-light-primary hover:underline"
+          >
+            Restore defaults
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <section aria-label="Edit INR cost item" class="lg:col-span-7">
+      <form
+        [formGroup]="costForm"
+        (ngSubmit)="saveCostItem()"
+        novalidate
+        class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-lg"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant"
+        >
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            {{ costHeading() }}
+          </h2>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button
+              type="button"
+              (click)="deleteCurrentCostItem()"
+              [disabled]="!canDeleteCost()"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container text-light-error border border-light-outline-variant font-body text-label-lg hover:bg-light-error-container disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change whitespace-nowrap"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">delete_outline</mat-icon>
+              <span>Delete</span>
+            </button>
+            <button
+              type="submit"
+              class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">save</mat-icon>
+              <span>Save item</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Item label</span>
+            <input
+              #costLabelInput
+              type="text"
+              formControlName="label"
+              placeholder="e.g., ICSI micromanipulation add-on"
+              class="w-full rounded-md bg-light-surface-container-lowest border px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+              [class.border-light-error]="isCostFieldInvalid('label')"
+              [class.border-light-outline-variant]="!isCostFieldInvalid('label')"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Minimum (₹)</span>
+            <input
+              type="number"
+              min="0"
+              step="500"
+              formControlName="minInr"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Maximum (₹)</span>
+            <input
+              type="number"
+              min="0"
+              step="500"
+              formControlName="maxInr"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">Short description</span>
+            <textarea
+              rows="3"
+              formControlName="detail"
+              placeholder="Explain what this cost covers in plain language..."
+              class="w-full rounded-md bg-light-surface-container-lowest border px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+              [class.border-light-error]="isCostFieldInvalid('detail')"
+              [class.border-light-outline-variant]="!isCostFieldInvalid('detail')"
+            ></textarea>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input
+              type="checkbox"
+              formControlName="defaultSelected"
+              class="w-5 h-5 rounded-sm border-light-outline accent-[#804308]"
+            />
+            <span class="font-body text-body-md text-light-on-surface">
+              Selected by default
+            </span>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input
+              type="checkbox"
+              formControlName="required"
+              class="w-5 h-5 rounded-sm border-light-outline accent-[#804308]"
+            />
+            <span class="font-body text-body-md text-light-on-surface">
+              Required core baseline
+            </span>
+          </label>
+        </div>
+      </form>
+    </section>
+  </div>
+}

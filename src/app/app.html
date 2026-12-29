@@ -1,0 +1,137 @@
+<div class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+  <!-- Top Navigation Shell (exact parity with Aarav Stitch design) -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-md"
+    >
+      <a
+        routerLink="/portal"
+        class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
+      >
+        <span
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+        >
+          <mat-icon
+            class="text-title-md sm:text-title-lg"
+            aria-hidden="true"
+          >spa</mat-icon>
+        </span>
+        <span class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-none whitespace-nowrap">
+            {{ store.sitePages().brandName }}
+          </span>
+          <span class="hidden sm:block font-body text-label-sm text-light-on-surface-variant whitespace-nowrap">
+            {{ store.sitePages().brandTagline }}
+          </span>
+        </span>
+      </a>
+
+      <nav
+        aria-label="Primary navigation"
+        class="hidden md:flex items-center gap-gutter-lg"
+      >
+        <a
+          routerLink="/portal"
+          fragment="diagnosis"
+          class="font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
+          [class.text-light-primary]="isGuidesActive()"
+          [class.text-light-on-surface-variant]="!isGuidesActive()"
+          [class.hover:text-light-on-surface]="!isGuidesActive()"
+        >Guides</a>
+        <a
+          routerLink="/checklist"
+          class="font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
+          [class.text-light-primary]="isChecklistRoute()"
+          [class.text-light-on-surface-variant]="!isChecklistRoute()"
+          [class.hover:text-light-on-surface]="!isChecklistRoute()"
+        >Clinic Checklist</a>
+        <a
+          routerLink="/costs"
+          class="font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
+          [class.text-light-primary]="isCostsRoute()"
+          [class.text-light-on-surface-variant]="!isCostsRoute()"
+          [class.hover:text-light-on-surface]="!isCostsRoute()"
+        >INR Costs</a>
+        <a
+          routerLink="/portal"
+          fragment="emotions"
+          class="font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0"
+          [class.text-light-primary]="isEmotionsActive()"
+          [class.text-light-on-surface-variant]="!isEmotionsActive()"
+          [class.hover:text-light-on-surface]="!isEmotionsActive()"
+        >Emotional Care</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <a
+          routerLink="/cms"
+          class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          [class.bg-light-surface-variant]="isCmsRoute()"
+          [class.text-light-on-surface-variant]="isCmsRoute()"
+          [class.border]="true"
+          [class.border-light-primary]="isCmsRoute()"
+          [class.bg-light-surface-container-low]="!isCmsRoute()"
+          [class.text-light-on-surface]="!isCmsRoute()"
+          [class.border-light-outline-variant]="!isCmsRoute()"
+          [class.hover:border-light-primary]="!isCmsRoute()"
+          [attr.aria-current]="isCmsRoute() ? 'page' : null"
+        >
+          <mat-icon
+            class="hidden sm:inline-flex text-title-md"
+            aria-hidden="true"
+          >edit_note</mat-icon>
+          <span>Content Manager</span>
+        </a>
+
+        <a
+          routerLink="/portal"
+          class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+          [attr.aria-current]="isPortalRoute() ? 'page' : null"
+        >
+          <mat-icon
+            class="hidden sm:inline-flex text-title-md"
+            aria-hidden="true"
+          >visibility</mat-icon>
+          <span>View Portal</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Compact mobile sub-nav so all sections stay reachable on small viewports -->
+    <nav
+      aria-label="Mobile section navigation"
+      class="flex md:hidden items-center gap-gutter-md px-gutter-md py-gutter-sm border-t border-light-outline-variant/60 overflow-x-auto bg-light-surface-container-low"
+    >
+      <a
+        routerLink="/portal"
+        fragment="diagnosis"
+        class="font-body text-label-sm whitespace-nowrap shrink-0"
+        [class.text-light-primary]="isGuidesActive()"
+        [class.text-light-on-surface-variant]="!isGuidesActive()"
+      >Guides</a>
+      <a
+        routerLink="/checklist"
+        class="font-body text-label-sm whitespace-nowrap shrink-0"
+        [class.text-light-primary]="isChecklistRoute()"
+        [class.text-light-on-surface-variant]="!isChecklistRoute()"
+      >Clinic Checklist</a>
+      <a
+        routerLink="/costs"
+        class="font-body text-label-sm whitespace-nowrap shrink-0"
+        [class.text-light-primary]="isCostsRoute()"
+        [class.text-light-on-surface-variant]="!isCostsRoute()"
+      >INR Costs</a>
+      <a
+        routerLink="/portal"
+        fragment="emotions"
+        class="font-body text-label-sm whitespace-nowrap shrink-0"
+        [class.text-light-primary]="isEmotionsActive()"
+        [class.text-light-on-surface-variant]="!isEmotionsActive()"
+      >Emotional Care</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <router-outlet />
+  </main>
+</div>

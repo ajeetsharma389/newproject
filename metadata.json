@@ -1,0 +1,6 @@
+{
+  "name": "Aarav — Men's Fertility & IVF Companion",
+  "description": "Content Management Panel (CMS) and live patient portal for Aarav, a calm, plain-language men's fertility and IVF companion for India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

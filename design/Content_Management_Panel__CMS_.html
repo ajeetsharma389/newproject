@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Management Panel (CMS) — Aarav</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0b6d4224010caff0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#804308',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E5A21',
+        'light-on-primary-container': '#FFE9DC',
+        'light-secondary': '#416279',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2E4FF',
+        'light-on-secondary-container': '#45667D',
+        'light-tertiary': '#005A73',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007493',
+        'light-on-tertiary-container': '#D5F1FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F2',
+        'light-surface-dim': '#DCDAD3',
+        'light-surface-bright': '#FCF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EC',
+        'light-surface-container': '#F0EEE7',
+        'light-surface-container-high': '#EBE8E1',
+        'light-surface-container-highest': '#E5E2DB',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#F5DED0',
+        'light-on-surface-variant': '#534439',
+        'light-outline': '#867368',
+        'light-outline-variant': '#D8C2B5',
+        'light-inverse-surface': '#31312C',
+        'light-inverse-on-surface': '#F3F0EA',
+        'light-inverse-primary': '#FFB783',
+        'dark-primary': '#FFB783',
+        'dark-on-primary': '#4F2500',
+        'dark-primary-container': '#9E5A21',
+        'dark-on-primary-container': '#FFE9DC',
+        'dark-secondary': '#A9CBE5',
+        'dark-on-secondary': '#0E3448',
+        'dark-secondary-container': '#284A60',
+        'dark-on-secondary-container': '#98B9D3',
+        'dark-tertiary': '#7ED1F4',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#007493',
+        'dark-on-tertiary-container': '#D5F1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353530',
+        'dark-on-surface': '#E5E2DB',
+        'dark-surface-variant': '#534439',
+        'dark-on-surface-variant': '#D8C2B5',
+        'dark-outline': '#A18D81',
+        'dark-outline-variant': '#534439',
+        'dark-inverse-surface': '#E5E2DB',
+        'dark-inverse-on-surface': '#31312C',
+        'dark-inverse-primary': '#8E4E15',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell (exact parity across all Aarav screens) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+        <a href="../patient-portal/PatientPortal.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">spa</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">Aarav</span>
+            <span data-design-text-token="label-sm" class="hidden sm:block font-body text-label-sm text-light-on-surface-variant">Men&#39;s Fertility &amp; IVF Companion</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../patient-portal/PatientPortal.html#diagnosis" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Guides</a>
+          <a href="../clinic-comparison/ClinicComparison.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Clinic Checklist</a>
+          <a href="../cost-estimator/CostEstimator.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">INR Costs</a>
+          <a href="../patient-portal/PatientPortal.html#emotions" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Emotional Care</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary (active CMS state) -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-surface-variant text-light-on-surface-variant border border-light-primary font-body text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="hidden sm:inline-block material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">Content Manager</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../patient-portal/PatientPortal.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="hidden sm:inline-block material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-lg">View Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Toast -->
+    <div id="cms-toast" hidden class="bg-light-secondary-container text-light-on-secondary-container border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <p id="cms-toast-text" data-design-text-token="body-md" class="font-body text-body-md">Content saved and published.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;cms-toast&#39;).hidden = true" aria-label="Dismiss toast" class="p-1 rounded-full hover:bg-light-surface/30">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main CMS Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Sidebar: Content Library & Filters (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Content library</h1>
+              <span id="entry-count" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">6 entries</span>
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="startNewEntry()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New content</span>
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative flex items-center">
+            <span class="absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">search</span>
+            </span>
+            <input id="cms-search" type="search" placeholder="Filter guides, costs, Q&amp;A..." oninput="renderLibrary()" aria-label="Filter content library" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Content category filter">
+            <button type="button" onclick="setCatFilter(&#39;all&#39;, this)" aria-pressed="true" class="cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">All</button>
+            <button type="button" onclick="setCatFilter(&#39;Guide&#39;, this)" aria-pressed="false" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">Guides</button>
+            <button type="button" onclick="setCatFilter(&#39;Checklist&#39;, this)" aria-pressed="false" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">Checklist</button>
+            <button type="button" onclick="setCatFilter(&#39;INR Cost&#39;, this)" aria-pressed="false" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">INR Costs</button>
+            <button type="button" onclick="setCatFilter(&#39;AI Q&amp;A&#39;, this)" aria-pressed="false" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm">AI Q&amp;A</button>
+          </div>
+
+          <!-- Entries List -->
+          <div id="library-list" class="flex flex-col gap-gutter-xs max-h-[520px] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Editor + Live Patient Preview (8 cols) -->
+      <section aria-label="Content editor" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <form onsubmit="saveEntry(event, &#39;Published&#39;)" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-lg">
+
+          <!-- Editor Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 id="editor-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Edit content</h2>
+              <span id="editor-status-badge" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Published</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="deleteCurrentEntry()" class="px-gutter-md py-2 rounded-full bg-light-surface-container text-light-error border border-light-outline-variant font-body text-label-lg hover:bg-light-error-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Delete</span>
+              </button>
+              <button type="button" onclick="saveEntry(null, &#39;Draft&#39;)" class="px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Save draft</span>
+              </button>
+              <button type="submit" class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Publish changes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Title</span>
+              <input id="field-title" type="text" required oninput="updateLivePreview()" placeholder="e.g., Semen analysis, explained gently" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Category</span>
+              <select id="field-category" onchange="updateLivePreview()" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option value="Guide">Guide</option>
+                <option value="Checklist">Checklist</option>
+                <option value="INR Cost">INR Cost</option>
+                <option value="AI Q&amp;A">AI Q&amp;A</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Patient journey stage</span>
+              <select id="field-stage" onchange="updateLivePreview()" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option value="Just starting out">Just starting out</option>
+                <option value="Choosing an IVF centre">Choosing an IVF centre</option>
+                <option value="Preparing &amp; coping">Preparing &amp; coping</option>
+              </select>
+            </label>
+
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Optional INR range or key highlight</span>
+              <input id="field-meta" type="text" oninput="updateLivePreview()" placeholder="e.g., ₹1,30,000 – ₹2,10,000 or ART Act 2021 required" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </label>
+
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Plain-language content</span>
+                <span id="word-count" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">0 words</span>
+              </div>
+              <textarea id="field-body" rows="5" required oninput="updateLivePreview()" placeholder="Write in a warm, reassuring voice without medical jargon..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+            </label>
+          </div>
+
+        </form>
+
+        <!-- Live Patient Card Preview -->
+        <div class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Live patient portal preview</span>
+            <span id="preview-stage" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm">Just starting out</span>
+          </div>
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 id="preview-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Semen analysis, explained gently</h3>
+              <span id="preview-meta" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums"></span>
+            </div>
+            <p id="preview-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose"></p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    var cmsItems = [
+      {
+        id: 1,
+        title: 'Semen analysis, explained gently',
+        category: 'Guide',
+        stage: 'Just starting out',
+        meta: 'First baseline test',
+        status: 'Published',
+        body: 'Checks sperm count, motility (movement), and morphology (shape). Two samples taken 4–6 weeks apart after 2–3 days of abstinence give your doctor a clear, reliable picture.'
+      },
+      {
+        id: 2,
+        title: 'Which doctor to contact first',
+        category: 'Guide',
+        stage: 'Just starting out',
+        meta: 'Andrologist / Urologist',
+        status: 'Published',
+        body: 'Start with an Andrologist or Urologist who focuses on male reproductive health before committing to an IVF cycle. Many male-factor issues respond to 4–6 months of targeted medicine.'
+      },
+      {
+        id: 3,
+        title: 'Verify National ART Registry & Level-2 ID',
+        category: 'Checklist',
+        stage: 'Choosing an IVF centre',
+        meta: 'ART Act 2021 required',
+        status: 'Published',
+        body: 'Every IVF centre in India must be registered on the National ART & Surrogacy Registry and display its active registration number openly at reception.'
+      },
+      {
+        id: 4,
+        title: 'IVF with ICSI Package Range (India)',
+        category: 'INR Cost',
+        stage: 'Choosing an IVF centre',
+        meta: '₹1,30,000 – ₹2,10,000',
+        status: 'Published',
+        body: 'Covers standard IVF plus single-sperm ICSI micromanipulation for male factor infertility. Always confirm whether hormonal injections (₹40,000–₹80,000) are billed separately.'
+      },
+      {
+        id: 5,
+        title: 'Managing stress, guilt & family pressure',
+        category: 'Guide',
+        stage: 'Preparing & coping',
+        meta: 'Emotional care',
+        status: 'Published',
+        body: 'Male infertility is a medical condition, not a personal failing. Share only what feels safe with relatives, take quiet daily walks with your partner, and ask your clinic for a confidential counsellor.'
+      },
+      {
+        id: 6,
+        title: 'AI Q&A: Is semen analysis or TESA painful?',
+        category: 'AI Q&A',
+        stage: 'Just starting out',
+        meta: 'AI Guide response',
+        status: 'Draft',
+        body: 'A standard semen analysis is completely painless and done privately. If surgical sperm retrieval (TESA) is ever needed, it is performed under local or short anesthesia with mild soreness for 1–2 days.'
+      }
+    ];
+
+    var activeId = 1;
+    var activeCatFilter = 'all';
+
+    function setCatFilter(cat, btn) {
+      activeCatFilter = cat;
+      document.querySelectorAll('.cat-chip').forEach(function(c) {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = 'cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-sm';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm';
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      var list = document.getElementById('library-list');
+      var q = (document.getElementById('cms-search').value || '').trim().toLowerCase();
+      list.innerHTML = '';
+
+      var filtered = cmsItems.filter(function(item) {
+        var matchesCat = activeCatFilter === 'all' || item.category === activeCatFilter;
+        var matchesQ = !q || item.title.toLowerCase().indexOf(q) !== -1 || item.body.toLowerCase().indexOf(q) !== -1;
+        return matchesCat && matchesQ;
+      });
+
+      document.getElementById('entry-count').textContent = filtered.length + ' entries';
+
+      filtered.forEach(function(item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        var isSelected = item.id === activeId;
+        btn.className = isSelected
+          ? 'w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-primary flex flex-col gap-gutter-xs'
+          : 'w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/50 flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        btn.onclick = function() { selectEntry(item.id); };
+
+        var top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-gutter-xs w-full';
+        var catSpan = document.createElement('span');
+        catSpan.className = 'font-body text-label-sm text-light-primary';
+        catSpan.textContent = item.category;
+        var statSpan = document.createElement('span');
+        statSpan.className = 'font-body text-label-sm text-light-on-surface-variant';
+        statSpan.textContent = item.status;
+        top.appendChild(catSpan);
+        top.appendChild(statSpan);
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'font-title text-title-md text-light-on-surface';
+        titleSpan.textContent = item.title;
+
+        btn.appendChild(top);
+        btn.appendChild(titleSpan);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectEntry(id) {
+      activeId = id;
+      var item = cmsItems.find(function(x) { return x.id === id; });
+      if (!item) return;
+      document.getElementById('editor-heading').textContent = 'Edit content';
+      document.getElementById('editor-status-badge').textContent = item.status;
+      document.getElementById('field-title').value = item.title;
+      document.getElementById('field-category').value = item.category;
+      document.getElementById('field-stage').value = item.stage;
+      document.getElementById('field-meta').value = item.meta || '';
+      document.getElementById('field-body').value = item.body;
+      renderLibrary();
+      updateLivePreview();
+    }
+
+    function startNewEntry() {
+      activeId = null;
+      document.getElementById('editor-heading').textContent = 'New content';
+      document.getElementById('editor-status-badge').textContent = 'Draft';
+      document.getElementById('field-title').value = '';
+      document.getElementById('field-category').value = 'Guide';
+      document.getElementById('field-stage').value = 'Just starting out';
+      document.getElementById('field-meta').value = '';
+      document.getElementById('field-body').value = '';
+      renderLibrary();
+      updateLivePreview();
+      document.getElementById('field-title').focus();
+    }
+
+    function saveEntry(e, status) {
+      if (e) e.preventDefault();
+      var title = document.getElementById('field-title').value.trim();
+      var body = document.getElementById('field-body').value.trim();
+      if (!title || !body) return;
+
+      var category = document.getElementById('field-category').value;
+      var stage = document.getElementById('field-stage').value;
+      var meta = document.getElementById('field-meta').value.trim();
+
+      if (activeId === null) {
+        var newId = Date.now();
+        cmsItems.unshift({ id: newId, title: title, category: category, stage: stage, meta: meta, status: status, body: body });
+        activeId = newId;
+      } else {
+        var idx = cmsItems.findIndex(function(x) { return x.id === activeId; });
+        if (idx !== -1) {
+          cmsItems[idx] = { id: activeId, title: title, category: category, stage: stage, meta: meta, status: status, body: body };
+        }
+      }
+
+      document.getElementById('editor-status-badge').textContent = status;
+      document.getElementById('cms-toast-text').textContent = '"' + title + '" saved as ' + status + '.';
+      document.getElementById('cms-toast').hidden = false;
+      renderLibrary();
+    }
+
+    function deleteCurrentEntry() {
+      if (activeId === null || cmsItems.length <= 1) return;
+      cmsItems = cmsItems.filter(function(x) { return x.id !== activeId; });
+      selectEntry(cmsItems[0].id);
+      document.getElementById('cms-toast-text').textContent = 'Entry removed from library.';
+      document.getElementById('cms-toast').hidden = false;
+    }
+
+    function updateLivePreview() {
+      var title = document.getElementById('field-title').value.trim() || 'Untitled guide';
+      var stage = document.getElementById('field-stage').value;
+      var meta = document.getElementById('field-meta').value.trim();
+      var body = document.getElementById('field-body').value.trim() || 'Your plain-language summary will appear here.';
+
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-stage').textContent = stage;
+      document.getElementById('preview-meta').textContent = meta;
+      document.getElementById('preview-body').textContent = body;
+
+      var words = body.split(/\s+/).filter(Boolean).length;
+      document.getElementById('word-count').textContent = words + ' words';
+    }
+
+    selectEntry(1);
+  </script>
+
+
+</body></html>

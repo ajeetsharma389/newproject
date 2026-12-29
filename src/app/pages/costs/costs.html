@@ -12,14 +12,6 @@
         {{ store.sitePages().costsDescription }}
       </p>
     </div>
-
-    <a
-      routerLink="/cms"
-      class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 self-start sm:self-auto"
-    >
-      <mat-icon class="text-title-md" aria-hidden="true">edit_note</mat-icon>
-      <span>Update INR notes in CMS</span>
-    </a>
   </section>
 
   <!-- Main Estimator Grid -->
@@ -107,7 +99,7 @@
           </article>
         } @empty {
           <p class="font-body text-body-md text-light-on-surface-variant">
-            No published INR cost entries yet. Add one in the Content Manager.
+            INR package notes will appear here as they are published.
           </p>
         }
       </div>

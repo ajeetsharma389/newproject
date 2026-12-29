@@ -15,14 +15,6 @@
           {{ store.sitePages().checklistDescription }}
         </p>
       </div>
-
-      <a
-        routerLink="/cms"
-        class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 self-start sm:self-auto"
-      >
-        <mat-icon class="text-title-md" aria-hidden="true">edit_note</mat-icon>
-        <span>Edit checklist in CMS</span>
-      </a>
     </div>
 
     <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant/70">
@@ -145,12 +137,13 @@
         <p class="font-body text-body-md text-light-on-surface-variant">
           No checklist items match this filter yet.
         </p>
-        <a
-          routerLink="/cms"
+        <button
+          type="button"
+          (click)="setFilter('all')"
           class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
         >
-          Add a checklist item in CMS
-        </a>
+          Show all items
+        </button>
       </div>
     }
   </section>

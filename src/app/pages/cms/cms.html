@@ -1,3 +1,44 @@
+<!-- Private Admin CMS Header -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+  <div
+    class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-md"
+  >
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <span
+        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+      >
+        <mat-icon class="text-title-md sm:text-title-lg" aria-hidden="true">spa</mat-icon>
+      </span>
+      <span class="flex flex-col">
+        <span class="font-headline text-title-lg text-light-on-surface leading-none whitespace-nowrap">
+          {{ store.sitePages().brandName }} Admin
+        </span>
+        <span class="hidden sm:block font-body text-label-sm text-light-on-surface-variant whitespace-nowrap">
+          Content Management Panel
+        </span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+      <a
+        routerLink="/"
+        class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+      >
+        <mat-icon class="hidden sm:inline-flex text-title-md" aria-hidden="true">visibility</mat-icon>
+        <span>View Live Site</span>
+      </a>
+      <button
+        type="button"
+        (click)="signOut()"
+        class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 sm:px-gutter-md sm:py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0"
+      >
+        <mat-icon class="hidden sm:inline-flex text-title-md" aria-hidden="true">logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </div>
+</header>
+
 <!-- Status Toast -->
 @if (store.toast(); as toast) {
   <div

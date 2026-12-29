@@ -1,12 +1,10 @@
 import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {RouterLink} from '@angular/router';
 import {CostEstimateItem} from '../../models/cms.model';
 import {ContentStore} from '../../services/content-store';
 
 @Component({
   selector: 'app-costs',
-  imports: [RouterLink, MatIconModule],
+  imports: [],
   templateUrl: './costs.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

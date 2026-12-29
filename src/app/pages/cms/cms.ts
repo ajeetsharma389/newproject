@@ -17,7 +17,7 @@ import {
   Validators,
 } from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {
   CMS_CATEGORIES,
   CategoryFilter,
@@ -29,6 +29,7 @@ import {
   PatientStage,
   SitePagesConfig,
 } from '../../models/cms.model';
+import {AdminAuth} from '../../services/admin-auth';
 import {ContentStore} from '../../services/content-store';
 
 interface FilterChip {
@@ -46,6 +47,8 @@ type CmsTab = 'library' | 'pages' | 'costs';
 })
 export class Cms {
   readonly store = inject(ContentStore);
+  private readonly auth = inject(AdminAuth);
+  private readonly router = inject(Router);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private readonly titleInput =
@@ -485,6 +488,11 @@ export class Cms {
       input.value = '';
     };
     reader.readAsText(file);
+  }
+
+  async signOut(): Promise<void> {
+    await this.auth.logout();
+    await this.router.navigateByUrl('/admin/login');
   }
 
   private syncPagesForm(pages: SitePagesConfig): void {

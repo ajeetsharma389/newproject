@@ -1,13 +1,12 @@
 import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
-import {RouterLink} from '@angular/router';
 import {ContentStore} from '../../services/content-store';
 
 type ChecklistFilter = 'all' | 'remaining' | 'completed';
 
 @Component({
   selector: 'app-checklist',
-  imports: [RouterLink, MatIconModule],
+  imports: [MatIconModule],
   templateUrl: './checklist.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

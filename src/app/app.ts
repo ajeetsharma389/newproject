@@ -33,14 +33,14 @@ export class App {
       });
   }
 
-  isCmsRoute(): boolean {
+  isAdminShell(): boolean {
     const clean = this.activeUrl().split('?')[0].split('#')[0];
-    return clean === '/' || clean === '' || clean.startsWith('/cms');
+    return clean.startsWith('/cms') || clean.startsWith('/admin');
   }
 
   isPortalRoute(): boolean {
     const clean = this.activeUrl().split('?')[0].split('#')[0];
-    return clean.startsWith('/portal');
+    return clean === '/' || clean === '' || clean.startsWith('/portal');
   }
 
   isChecklistRoute(): boolean {

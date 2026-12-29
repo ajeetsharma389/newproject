@@ -1,0 +1,181 @@
+<div class="min-h-screen bg-light-surface flex flex-col items-center justify-center px-gutter-md py-gutter-xl">
+  <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+    <!-- Brand Mark -->
+    <div class="flex flex-col items-center text-center gap-gutter-sm">
+      <span
+        class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center"
+      >
+        <mat-icon class="text-headline-md" aria-hidden="true">spa</mat-icon>
+      </span>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface leading-tight">
+          {{ store.sitePages().brandName }} Admin
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Private content management portal
+        </p>
+      </div>
+    </div>
+
+    <!-- Auth Card -->
+    <div
+      class="bg-light-surface-container-lowest rounded-xl p-gutter-lg sm:p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-lg"
+    >
+      @if (loading()) {
+        <div class="py-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+          <mat-icon class="text-headline-md text-light-primary animate-spin" aria-hidden="true">progress_activity</mat-icon>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Checking admin portal...
+          </p>
+        </div>
+      } @else if (auth.isConfigured()) {
+        <!-- Standard Admin Sign In -->
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="onLoginSubmit()"
+          novalidate
+          class="flex flex-col gap-gutter-md"
+        >
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              Sign in to CMS
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Enter your admin password to edit guides, checklists, INR costs, and page copy.
+            </p>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">
+              Admin password
+            </span>
+            <div class="relative flex items-center">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-11 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+              />
+              <button
+                type="button"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                class="absolute right-2 p-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              >
+                <mat-icon class="text-title-md" aria-hidden="true">{{
+                  showPassword() ? 'visibility_off' : 'visibility'
+                }}</mat-icon>
+              </button>
+            </div>
+          </label>
+
+          @if (errorMessage()) {
+            <div
+              role="alert"
+              class="rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-body text-body-md flex items-center gap-gutter-xs"
+            >
+              <mat-icon class="text-title-md shrink-0" aria-hidden="true">error_outline</mat-icon>
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <button
+            type="submit"
+            [disabled]="submitting()"
+            class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">lock_open</mat-icon>
+            <span>{{ submitting() ? 'Signing in...' : 'Sign in' }}</span>
+          </button>
+        </form>
+      } @else {
+        <!-- First-Run Admin Password Claim -->
+        <form
+          [formGroup]="setupForm"
+          (ngSubmit)="onSetupSubmit()"
+          novalidate
+          class="flex flex-col gap-gutter-md"
+        >
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              Set up admin access
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Create your private admin password to lock the Content Manager. This setup locks
+              automatically once saved.
+            </p>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">
+              New admin password
+            </span>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="At least 8 characters"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface">
+              Confirm password
+            </span>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Re-enter password"
+              class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer self-start">
+            <input
+              type="checkbox"
+              [checked]="showPassword()"
+              (change)="togglePasswordVisibility()"
+              class="w-4 h-4 rounded-sm border-light-outline accent-[#804308]"
+            />
+            <span class="font-body text-label-sm text-light-on-surface-variant">
+              Show passwords
+            </span>
+          </label>
+
+          @if (errorMessage()) {
+            <div
+              role="alert"
+              class="rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-body text-body-md flex items-center gap-gutter-xs"
+            >
+              <mat-icon class="text-title-md shrink-0" aria-hidden="true">error_outline</mat-icon>
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <button
+            type="submit"
+            [disabled]="submitting()"
+            class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">shield</mat-icon>
+            <span>{{ submitting() ? 'Saving...' : 'Create password & enter CMS' }}</span>
+          </button>
+        </form>
+      }
+    </div>
+
+    <!-- Return to public patient portal -->
+    <div class="text-center">
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+      >
+        <mat-icon class="text-title-md" aria-hidden="true">arrow_back</mat-icon>
+        <span>Back to public site</span>
+      </a>
+    </div>
+  </div>
+</div>

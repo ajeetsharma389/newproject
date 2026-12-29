@@ -1,21 +1,17 @@
 import {Routes} from '@angular/router';
+import {adminAuthGuard} from './guards/admin-auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    loadComponent: () => import('./pages/cms/cms').then((m) => m.Cms),
-    title: 'Content Management Panel (CMS) — Aarav',
-  },
-  {
-    path: 'cms',
-    loadComponent: () => import('./pages/cms/cms').then((m) => m.Cms),
-    title: 'Content Management Panel (CMS) — Aarav',
+    loadComponent: () => import('./pages/portal/portal').then((m) => m.Portal),
+    title: "Aarav — Men's Fertility & IVF Companion",
   },
   {
     path: 'portal',
     loadComponent: () => import('./pages/portal/portal').then((m) => m.Portal),
-    title: 'Patient Portal — Aarav',
+    title: "Aarav — Men's Fertility & IVF Companion",
   },
   {
     path: 'checklist',
@@ -27,6 +23,23 @@ export const routes: Routes = [
     path: 'costs',
     loadComponent: () => import('./pages/costs/costs').then((m) => m.Costs),
     title: 'INR Cost Estimator — Aarav',
+  },
+  {
+    path: 'admin/login',
+    loadComponent: () =>
+      import('./pages/admin-login/admin-login').then((m) => m.AdminLogin),
+    title: 'Admin Login — Aarav',
+  },
+  {
+    path: 'admin',
+    redirectTo: 'cms',
+    pathMatch: 'full',
+  },
+  {
+    path: 'cms',
+    canActivate: [adminAuthGuard],
+    loadComponent: () => import('./pages/cms/cms').then((m) => m.Cms),
+    title: 'Content Management Panel (CMS) — Aarav',
   },
   {
     path: '**',
